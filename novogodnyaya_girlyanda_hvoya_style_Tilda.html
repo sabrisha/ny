@@ -1,0 +1,186 @@
+<!-- ЖИВАЯ НОВОГОДНЯЯ ГИРЛЯНДА ДЛЯ TILDA
+     Вставить целиком в T123. Использует графические ассеты hvoyaweb.ru/assets.
+     Все игрушки — отдельные SVG-элементы, а не единая картинка. -->
+<div id="nwg-hvoya-style" aria-label="Новогодняя гирлянда">
+  <style>
+    #nwg-hvoya-style {
+      --nwg-h: clamp(112px, 12vw, 174px);
+      position: fixed; z-index: 99999; inset: 0 0 auto;
+      height: var(--nwg-h); pointer-events: none; isolation: isolate;
+      font-family: system-ui, sans-serif;
+    }
+    #nwg-hvoya-style * { box-sizing: border-box; }
+    #nwg-hvoya-style .nwg-fir {
+      position:absolute; inset:-5px 0 auto; height:calc(var(--nwg-h) * .92);
+      background-image:
+        url("https://hvoyaweb.ru/assets/branches-lush.webp"),
+        url("https://hvoyaweb.ru/assets/branches.webp");
+      background-repeat:repeat-x,repeat-x;
+      background-position:left top, left 4px;
+      background-size:305px auto, 305px auto;
+      filter:drop-shadow(0 5px 5px rgba(0,0,0,.24));
+      -webkit-mask-image:linear-gradient(to bottom,#000 0 83%,transparent 100%);
+      mask-image:linear-gradient(to bottom,#000 0 83%,transparent 100%);
+      animation:nwg-bough-drift 12s ease-in-out infinite alternate;
+    }
+    #nwg-hvoya-style .nwg-fir::before {
+      content:""; position:absolute; inset:0;
+      background:url("https://hvoyaweb.ru/assets/branches-pine.webp") left 7px/305px auto repeat-x;
+      opacity:.48; mix-blend-mode:multiply;
+    }
+    #nwg-hvoya-style .nwg-snow {
+      position:absolute; z-index:4; left:0; right:0; bottom:-12px; height:52px;
+      background:url("https://hvoyaweb.ru/assets/snowdrift.webp") left top/auto 74px repeat-x;
+      pointer-events:none;
+    }
+    #nwg-hvoya-style .nwg-snow::after {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(to bottom,transparent 15%,rgba(255,255,255,.2));
+    }
+    #nwg-hvoya-style .nwg-svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    #nwg-hvoya-style .nwg-wire { fill:none; stroke:#a17b4c; stroke-width:1.2; opacity:.8; }
+    #nwg-hvoya-style .nwg-toy {
+      pointer-events:auto; cursor:pointer;
+      transform-box:view-box; transform-origin:var(--ox) var(--oy);
+      animation:nwg-sway var(--dur,4.6s) ease-in-out var(--delay,0s) infinite alternate;
+    }
+    #nwg-hvoya-style .nwg-toy:hover { animation-duration:1.2s; }
+    #nwg-hvoya-style .nwg-toy.is-hit { animation:nwg-hit .8s cubic-bezier(.2,.8,.25,1); }
+    @keyframes nwg-sway { from{transform:rotate(calc(var(--amp,3deg)*-1))} to{transform:rotate(var(--amp,3deg))} }
+    @keyframes nwg-hit { 0%{transform:rotate(0)} 18%{transform:rotate(12deg)} 42%{transform:rotate(-8deg)} 68%{transform:rotate(4deg)} 100%{transform:rotate(0)} }
+    #nwg-hvoya-style .nwg-glow { animation:nwg-twinkle var(--tw,3s) ease-in-out var(--phase,0s) infinite; }
+    @keyframes nwg-twinkle { 0%,100%{opacity:.2} 42%,58%{opacity:1} 78%{opacity:.55} }
+    #nwg-hvoya-style .nwg-music {
+      position:absolute; z-index:8; top:10px; right:12px; pointer-events:auto;
+      border:1px solid #fff3; border-radius:999px; padding:7px 13px;
+      background:rgba(12,29,20,.9); color:#fff1d2; font:600 12px/1.1 system-ui,sans-serif;
+      box-shadow:0 4px 14px #06150d66; cursor:pointer; backdrop-filter:blur(5px);
+    }
+    #nwg-hvoya-style .nwg-music:hover { background:#23432d; }
+    @keyframes nwg-global-wind { from{transform:translateX(-2px)} to{transform:translateX(2px)} }
+    @keyframes nwg-bough-drift { from{transform:translateX(-2px)} to{transform:translateX(2px)} }
+    @media(max-width:640px) {
+      #nwg-hvoya-style { --nwg-h:116px; }
+      #nwg-hvoya-style .nwg-fir { background-size:245px auto,245px auto; }
+      #nwg-hvoya-style .nwg-fir::before { background-size:245px auto; }
+      #nwg-hvoya-style .nwg-music { top:6px; right:7px; padding:6px 9px; font-size:11px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #nwg-hvoya-style .nwg-fir,#nwg-hvoya-style .nwg-toy,#nwg-hvoya-style .nwg-glow { animation:none!important; }
+    }
+  </style>
+
+  <div class="nwg-fir"></div>
+  <svg class="nwg-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="nwg-snow"></div>
+  <button class="nwg-music" type="button" aria-pressed="false">♫ Музыка</button>
+
+  <script>
+  (function(){
+    const root=document.getElementById('nwg-hvoya-style');
+    if(!root || root.dataset.init) return; root.dataset.init='1';
+    const svg=root.querySelector('.nwg-svg'), btn=root.querySelector('.nwg-music');
+    const NS='http://www.w3.org/2000/svg';
+    const el=(tag,a,p)=>{const n=document.createElementNS(NS,tag); if(a)Object.entries(a).forEach(([k,v])=>n.setAttribute(k,v)); (p||svg).appendChild(n); return n;};
+    let seed=20261211; const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+    const rr=(a,b)=>a+rnd()*(b-a), ri=n=>Math.floor(rnd()*n);
+    let toys=[], W=0, H=150, active=false, ctx=null, timer=null, note=0;
+    const ropeY=x=>25+5*Math.sin(x/135+.5)+2.5*Math.sin(x/53+1.7);
+    function defs(){
+      const d=el('defs');
+      const palettes=[
+        ['red','#fff0e4','#d64a50','#9d1f2c','#4d1018'],
+        ['ivory','#fffef0','#e8d9b8','#b49a6c','#68533a'],
+        ['olive','#f1e9c2','#a3a078','#68714c','#303c2b'],
+        ['gold','#fff3c6','#d6a64d','#956324','#503519'],
+        ['blue','#f5ffff','#8cc8d8','#367e9c','#17465d']
+      ];
+      palettes.forEach(([id,a,b,c,z])=>{const g=el('radialGradient',{id:'nwg-'+id,cx:'29%',cy:'24%',r:'80%'},d);[[0,a],[.34,b],[.76,c],[1,z]].forEach(([o,v])=>el('stop',{offset:(o*100)+'%','stop-color':v},g));});
+      const metal=el('linearGradient',{id:'nwg-metal',x1:'0',y1:'0',x2:'1',y2:'1'},d);
+      [['0','#fff0b8'],['.5','#c99a45'],['1','#72501f']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},metal));
+      const glow=el('radialGradient',{id:'nwg-glow'},d);
+      [['0','#fff3c5','.95'],['.4','#ffd16a','.4'],['1','#ffb347','0']].forEach(([o,c,s])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':s},glow));
+    }
+    function addToy(x,y,drop,kind,size){
+      const g=el('g',{'class':'nwg-toy',style:`--ox:${x}px;--oy:${y}px;--amp:${rr(2.4,5.4)}deg;--dur:${rr(3.2,6.2)}s;--delay:${-rr(0,5)}s`});
+      el('path',{d:`M${x} ${y} v${drop}`,stroke:'#c5a77d','stroke-width':1.2,fill:'none'},svg);
+      const p=el('g',{transform:`translate(${x} ${y+drop})`},g);
+      toys.push({g,x,y:y+drop+size});
+      const cap=()=>{el('path',{d:'M-5 0 v-4 q0-4 5-4 q5 0 5 4 v4Z',fill:'url(#nwg-metal)',stroke:'#85622f','stroke-width':.7},p);el('path',{d:'M0 -8 v-5 q6-5 10 0',stroke:'#c5a15e','stroke-width':1.4,fill:'none'},p);};
+      if(kind==='ball'){
+        cap(); el('circle',{cy:size,r:size,fill:`url(#nwg-${['red','ivory','olive','gold','blue'][ri(5)]})`,stroke:'#5b4328','stroke-width':.7},p);
+        el('ellipse',{cx:-size*.32,cy:size*.66,rx:size*.2,ry:size*.34,fill:'#fff',opacity:.52,transform:`rotate(-25 ${-size*.32} ${size*.66})`},p);
+        el('path',{d:`M${-size*.7} ${size*1.35} Q0 ${size*1.75} ${size*.7} ${size*1.35}`,stroke:'#fff4d8','stroke-width':1.2,opacity:.65,fill:'none'},p);
+        if(rnd()>.5) for(let j=-1;j<=1;j++) el('circle',{cx:j*size*.35,cy:size*1.5,r:1.4,fill:'#fff2d1'},p);
+      } else if(kind==='candy'){
+        const q=el('g',{transform:`translate(0 3) rotate(-18) scale(${size/16})`},p);
+        el('path',{d:'M-7 3 V-14 A7 7 0 0 1 7 -14 V3',stroke:'#fff0d6','stroke-width':9,fill:'none','stroke-linecap':'round'},q);
+        el('path',{d:'M-7 -4 l14 -7 M-7 -14 l12 -6 M-7 4 l14 -5',stroke:'#b52a31','stroke-width':3.3,fill:'none'},q);
+      } else if(kind==='house'){
+        const q=el('g',{transform:`translate(0 4) scale(${size/17})`},p);
+        el('path',{d:'M-13 -2 L0 -17 L13 -2 V13 H-13Z',fill:'#ead7b3',stroke:'#8c6844','stroke-width':1},q);
+        el('path',{d:'M-16 -2 L0 -21 L16 -2 L12 1 L0 -15 L-12 1Z',fill:'#a63235',stroke:'#71272b'},q);
+        el('rect',{x:-3.5,y:3,width:7,height:10,fill:'#79563b'},q);
+        [-8,7].forEach(a=>el('rect',{x:a-2,y:-1,width:4,height:5,fill:'#f8d88d',stroke:'#9d754a','stroke-width':.5},q));
+        el('path',{d:'M-15 13 Q0 17 15 13',stroke:'#fff','stroke-width':3,fill:'none'},q);
+      } else if(kind==='flake'){
+        for(let i=0;i<6;i++){const a=i*Math.PI/3,dx=Math.cos(a)*size,dy=Math.sin(a)*size;el('path',{d:`M${-dx} ${-dy}L${dx} ${dy} M${dx*.55-Math.sin(a)*3} ${dy*.55+Math.cos(a)*3}L${dx*.55} ${dy*.55}L${dx*.55+Math.sin(a)*3} ${dy*.55-Math.cos(a)*3}`,stroke:'#fff4dc','stroke-width':1.8,'stroke-linecap':'round',fill:'none'},p);}
+        el('circle',{r:2.5,fill:'#f7e7bd'},p);
+      } else if(kind==='heart'){
+        el('path',{d:`M0 ${size*.35} C${-size*1.5} ${-size*.5} ${-size} ${-size*1.5} 0 ${-size*.8} C${size} ${-size*1.5} ${size*1.5} ${-size*.5} 0 ${size*.35}Z`,fill:'#b82c37',stroke:'#7d1721','stroke-width':.8},p);
+      } else if(kind==='deer'){
+        const q=el('g',{transform:`translate(0 2) scale(${size/18})`},p);
+        el('path',{d:'M-13 3 Q-9 -5 -2 -5 L3 -12 L9 -10 L12 -4 L18 -3 L14 1 L8 0 L6 8 L3 8 L2 0 L-7 0 L-9 8 L-12 8 L-11 0Z',fill:'#c69b62',stroke:'#775334','stroke-width':.8},q);
+        el('path',{d:'M4 -11 q-6 -12 -9 -10 m6 9 q-2 -10 -7 -11 m7 11 q5 -9 8 -8 m-6 7 q6 -6 10 -4',stroke:'#775334','stroke-width':1.5,fill:'none','stroke-linecap':'round'},q);
+        el('circle',{cx:13,cy:-5,r:1,fill:'#2b2118'},q);
+      }
+    }
+    function build(){
+      while(svg.firstChild)svg.removeChild(svg.firstChild); toys=[];
+      const r=root.getBoundingClientRect(); W=Math.max(320,r.width); H=Math.max(100,r.height);
+      svg.setAttribute('viewBox',`0 0 ${W} ${H}`); defs();
+      let wire=`M0 ${ropeY(0)}`; for(let x=0;x<=W;x+=16)wire+=` L${x} ${ropeY(x)+7}`;
+      el('path',{d:wire,'class':'nwg-wire'},svg);
+      // Случайные тёплые лампочки вдоль провода.
+      for(let x=12;x<W;x+=rr(25,36)){
+        el('circle',{cx:x,cy:ropeY(x)+7,r:9,fill:'url(#nwg-glow)',opacity:.7,'class':'nwg-glow',style:`--tw:${rr(2,4)}s;--phase:${-rr(0,4)}s`},svg);
+        el('circle',{cx:x,cy:ropeY(x)+7,r:2.1,fill:'#ffe5a7','class':'nwg-glow',style:`--tw:${rr(2,4)}s;--phase:${-rr(0,4)}s`},svg);
+      }
+      const step=Math.max(43,Math.min(63,W/Math.max(15,Math.round(W/56))));
+      const kinds=['ball','house','candy','ball','flake','deer','ball','heart','ball','candy'];
+      let i=0;
+      for(let x=step*.42;x<W;x+=step){
+        const xx=x+rr(-step*.22,step*.22), y=ropeY(xx)+rr(0,8), kind=kinds[i++%kinds.length];
+        const size=kind==='ball'?rr(11,16):kind==='house'?rr(16,19):kind==='candy'?rr(13,17):kind==='deer'?rr(15,19):rr(9,13);
+        const drop=rr(26,43);
+        addToy(xx,y,drop,kind,size);
+      }
+      // Крупные акцентные шары между мелкими украшениями.
+      for(let x=step*.9;x<W;x+=step*2.7){
+        const xx=x+rr(-12,12); addToy(xx,ropeY(xx)+5,rr(36,48),'ball',rr(16,20));
+      }
+      // Координаты для звона при движении мыши.
+      const rect=svg.getBoundingClientRect(), sx=rect.width/W, sy=rect.height/H;
+      toys.forEach(t=>{t.sx=rect.left+t.x*sx;t.sy=rect.top+t.y*sy;});
+    }
+    let resizeT; const rebuild=()=>{clearTimeout(resizeT);resizeT=setTimeout(build,120);};
+    build(); if(window.ResizeObserver)new ResizeObserver(rebuild).observe(root); else window.addEventListener('resize',rebuild);
+    let last=0;
+    window.addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch'||Date.now()-last<160)return;
+      let best=null,dist=1e9;
+      toys.forEach(t=>{const d=Math.hypot(e.clientX-t.sx,e.clientY-t.sy);if(d<dist){dist=d;best=t;}});
+      if(best&&dist<38){last=Date.now();best.g.classList.remove('is-hit');void best.g.getBoundingClientRect();best.g.classList.add('is-hit');setTimeout(()=>best.g.classList.remove('is-hit'),850);}
+    },{passive:true});
+    const melody=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,698,659,659,659,659,587,587,659,587,784];
+    function play(freq,when){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,when);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.12,when+.025);g.gain.exponentialRampToValueAtTime(.0001,when+.38);o.connect(g);g.connect(ctx.destination);o.start(when);o.stop(when+.4);}
+    function tick(){if(!active)return;play(melody[note%melody.length],ctx.currentTime+.02);const t=toys[(note*3)%toys.length];if(t){t.g.classList.remove('is-hit');void t.g.getBoundingClientRect();t.g.classList.add('is-hit');}note++;timer=setTimeout(tick,420);}
+    btn.addEventListener('click',()=>{
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();
+      active=!active;btn.setAttribute('aria-pressed',String(active));btn.textContent=active?'Ⅱ Выключить музыку':'♫ Музыка';
+      if(active){note=0;tick();}else{clearTimeout(timer);}
+    });
+  })();
+  </script>
+</div>
